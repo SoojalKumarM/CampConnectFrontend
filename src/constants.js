@@ -11,13 +11,17 @@ export const GENDERS = [
   { value: 'NON_BINARY', label: 'Non-binary' }, { value: 'PREFER_NOT_TO_SAY', label: 'Prefer not to say' },
 ];
 
-export const LOOKING_FOR = [
-  { value: 'SERIOUS_RELATIONSHIP', label: 'A serious relationship', hint: 'Something meaningful and long-term' },
-  { value: 'DATING_SEE_WHERE_IT_GOES', label: 'Dating, see where it goes', hint: 'Getting to know someone, no pressure' },
-  { value: 'FRIENDSHIP_FIRST', label: 'Friendship first', hint: 'Build a real bond, then see' },
-  { value: 'OPEN_TO_ANYTHING', label: 'Open to anything', hint: 'Meet people and let it flow' },
+// "Vibes": what a student is open to. Values must match the backend enum com.campusconnect.entity.Intent
+export const INTENTS = [
+  { value: 'STUDY_BUDDY', label: 'Study buddies', emoji: '📚', hint: 'Exam prep, notes and motivation' },
+  { value: 'PROJECT_COLLAB', label: 'Project partners', emoji: '💡', hint: 'Group projects, research, startup ideas' },
+  { value: 'LANGUAGE_EXCHANGE', label: 'Language exchange', emoji: '🗣️', hint: 'Practise a language together' },
+  { value: 'COFFEE_HANGOUT', label: 'Coffee & hangouts', emoji: '☕', hint: 'Casual meet-ups between classes' },
+  { value: 'CAMPUS_FRIENDS', label: 'Campus friends', emoji: '👋', hint: 'New in town or new at uni' },
+  { value: 'ACTIVITY_PARTNER', label: 'Activity partners', emoji: '🏃', hint: 'Gym, sports, hikes, events' },
+  { value: 'DATING', label: 'Dating', emoji: '💜', hint: 'Open to romance, at your own pace' },
 ];
-export const lookingForLabel = (v) => LOOKING_FOR.find((l) => l.value === v)?.label || '';
+export const intentOf = (v) => INTENTS.find((i) => i.value === v);
 export const genderLabel = (v) => GENDERS.find((g) => g.value === v)?.label || '';
 
 export const COUNTRY_CODES = [
@@ -31,4 +35,4 @@ export const COUNTRY_CODES = [
 export const REPORT_REASONS = ['Fake profile or impersonation', 'Harassment or abusive behaviour', 'Inappropriate photos or content', 'Spam or scam', 'Underage user', 'Other'];
 
 // Rename the product here. (Backend emails use the BRAND_NAME environment variable.)
-export const BRAND = { name: 'Quadly', stem: 'Quad', accent: 'ly', tagline: 'Meet your people on campus.' };
+export const BRAND = { name: 'CampusSpark', stem: 'Campus', accent: 'Spark', tagline: 'Find your people on campus.' };

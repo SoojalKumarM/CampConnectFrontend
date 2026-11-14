@@ -6,10 +6,8 @@ import GoogleButton from '../components/GoogleButton';
 import PhoneField from '../components/PhoneField';
 import { authApi } from '../api/services';
 import { errMsg } from '../api/client';
-import { useAuth } from '../context/AuthContext';
 
 export default function Register() {
-  const { login } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({ fullName: '', email: '', password: '', whatsappNumber: '' });
   const [agree, setAgree] = useState(false);
@@ -22,10 +20,9 @@ export default function Register() {
     if (!agree) return toast.error('Please confirm you are 18+ and accept the terms');
     setBusy(true);
     try {
-      const { token, user } = await authApi.register(form);
-      login(token, user);
-      toast.success('Account created! Let’s build your profile.');
-      navigate('/onboarding', { replace: true });
+      await authApi.register(form);
+      toast.success('Almost there! We emailed you a 6-digit code.');
+      navigate('/verify-email', { state: { email: form.email.trim().toLowerCase() } });
     } catch (err) { toast.error(errMsg(err)); } finally { setBusy(false); }
   };
 

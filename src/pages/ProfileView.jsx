@@ -8,7 +8,7 @@ import Spinner from '../components/Spinner';
 import EmptyState from '../components/EmptyState';
 import { profileApi, safetyApi } from '../api/services';
 import { errMsg } from '../api/client';
-import { REPORT_REASONS, genderLabel, lookingForLabel } from '../constants';
+import { BRAND, REPORT_REASONS, genderLabel, intentOf } from '../constants';
 import { firstName } from '../utils';
 
 export default function ProfileView() {
@@ -35,7 +35,7 @@ export default function ProfileView() {
   const doBlock = async () => { try { await safetyApi.block(p.userId); toast.success('Blocked. You won’t see each other anymore.'); refreshSummary(); navigate('/discover', { replace: true }); } catch (e) { toast.error(errMsg(e)); } };
   const doReport = async () => {
     if (!reason) return toast.error('Please pick a reason');
-    try { await safetyApi.report({ userId: p.userId, reason, details }); toast.success('Thanks for keeping Campus Connect safe. They’ve been blocked.'); refreshSummary(); navigate('/discover', { replace: true }); }
+    try { await safetyApi.report({ userId: p.userId, reason, details }); toast.success(`Thanks for keeping ${BRAND.name} safe. They’ve been blocked.`); refreshSummary(); navigate('/discover', { replace: true }); }
     catch (e) { toast.error(errMsg(e)); }
   };
 
@@ -69,13 +69,13 @@ export default function ProfileView() {
 
           <div className="mt-5 space-y-2 text-sm text-slate-700">
             <p className="flex items-center gap-2"><GraduationCap className="h-4 w-4 text-brand-600" /> {p.department} · Year {p.yearOfStudy}</p>
-            <p className="flex items-center gap-2"><span className="w-4 text-center">🏛️</span> {p.university}</p>
-            <p className="flex items-center gap-2"><Target className="h-4 w-4 text-brand-600" /> {lookingForLabel(p.lookingFor)}</p>
+            <p className="flex items-center gap-2"><span className="w-4 text-center">🏛️</span> {p.university}{p.city ? `, ${p.city}` : ''}</p>
+            <p className="flex items-center gap-2"><Target className="h-4 w-4 shrink-0 text-brand-600" /> Open to: {(p.intents || []).map(intentOf).filter(Boolean).map((i) => `${i.emoji} ${i.label}`).join('  ·  ')}</p>
           </div>
 
           {p.compatibility != null && (
             <div className="mt-5 rounded-2xl bg-brand-50 p-4">
-              <div className="flex items-center justify-between text-sm font-bold text-brand-800"><span className="flex items-center gap-1.5"><Sparkles className="h-4 w-4" /> Compatibility</span><span>{p.compatibility}%</span></div>
+              <div className="flex items-center justify-between text-sm font-bold text-brand-800"><span className="flex items-center gap-1.5"><Sparkles className="h-4 w-4" /> What you have in common</span><span>{p.compatibility}%</span></div>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-white"><div className="h-full rounded-full bg-gradient-to-r from-brand-500 to-heart-500" style={{ width: `${p.compatibility}%` }} /></div>
               <p className="mt-2 text-xs text-brand-700">{p.sharedInterests.length ? `You both like ${p.sharedInterests.join(', ')}` : 'Different interests can make conversations interesting!'}</p>
             </div>
@@ -103,7 +103,7 @@ export default function ProfileView() {
       </div>
 
       <Modal open={modal === 'block'} onClose={() => setModal(null)} title={`Block ${firstName(p.fullName)}?`}>
-        <p className="text-sm text-slate-600">You won't see each other anywhere on Campus Connect, and any connection or request between you will end. WhatsApp numbers will no longer be visible.</p>
+        <p className="text-sm text-slate-600">You won't see each other anywhere on {BRAND.name}, and any connection or request between you will end. WhatsApp numbers will no longer be visible.</p>
         <div className="mt-5 flex gap-2"><button className="btn-ghost flex-1" onClick={() => setModal(null)}>Cancel</button><button className="btn-danger flex-1" onClick={doBlock}>Block</button></div>
       </Modal>
       <Modal open={modal === 'report'} onClose={() => setModal(null)} title={`Report ${firstName(p.fullName)}`}>

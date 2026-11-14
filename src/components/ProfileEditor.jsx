@@ -3,26 +3,27 @@ import { ImagePlus, Star, Trash2, Lock } from 'lucide-react';
 import toast from 'react-hot-toast';
 import PhoneField from './PhoneField';
 import InterestPicker from './InterestPicker';
-import { GENDERS, LOOKING_FOR } from '../constants';
+import IntentPicker from './IntentPicker';
+import { GENDERS } from '../constants';
 import { profileApi } from '../api/services';
 import { errMsg } from '../api/client';
 
 export const emptyForm = {
-  fullName: '', birthDate: '', gender: '', lookingFor: '', university: '', department: '',
+  fullName: '', birthDate: '', gender: '', intents: [], university: '', city: '', department: '',
   yearOfStudy: '', bio: '', interests: [], whatsappNumber: '',
 };
 
 export const toForm = (p) => ({
-  fullName: p.fullName || '', birthDate: p.birthDate || '', gender: p.gender || '', lookingFor: p.lookingFor || '',
-  university: p.university || '', department: p.department || '', yearOfStudy: p.yearOfStudy || '',
+  fullName: p.fullName || '', birthDate: p.birthDate || '', gender: p.gender || '', intents: p.intents || [],
+  university: p.university || '', city: p.city || '', department: p.department || '', yearOfStudy: p.yearOfStudy || '',
   bio: p.bio || '', interests: p.interests || [], whatsappNumber: '',
 });
 
 const clean = (v) => (typeof v === 'string' ? (v.trim() === '' ? null : v.trim()) : v);
 export const toPayload = (f) => ({
   fullName: f.fullName.trim(),
-  birthDate: clean(f.birthDate), gender: clean(f.gender), lookingFor: clean(f.lookingFor),
-  university: clean(f.university), department: clean(f.department),
+  birthDate: clean(f.birthDate), gender: clean(f.gender), intents: f.intents,
+  university: clean(f.university), city: clean(f.city), department: clean(f.department),
   yearOfStudy: Number(f.yearOfStudy) || null, bio: clean(f.bio),
   interests: f.interests, whatsappNumber: clean(f.whatsappNumber),
 });
@@ -42,6 +43,9 @@ export function BasicsFields({ form, set, hasWhatsapp }) {
         </select></div>
       <div className="sm:col-span-2"><label className="label">University</label>
         <input className="input" placeholder="e.g. University of Debrecen" value={form.university} onChange={(e) => set({ university: e.target.value })} /></div>
+      <div className="sm:col-span-2"><label className="label">City</label>
+        <input className="input" placeholder="e.g. Debrecen" value={form.city} onChange={(e) => set({ city: e.target.value })} />
+        <p className="mt-1 text-xs text-slate-500">Helps you find people at nearby campuses. We only store the city name, never your exact location.</p></div>
       <div><label className="label">Department / course</label>
         <input className="input" placeholder="e.g. Computer Science" value={form.department} onChange={(e) => set({ department: e.target.value })} /></div>
       <div><label className="label">Year of study</label>
@@ -71,19 +75,12 @@ export function AboutFields({ form, set }) {
   return (
     <div className="space-y-6">
       <div>
-        <label className="label">What are you looking for?</label>
-        <div className="grid gap-2 sm:grid-cols-2">
-          {LOOKING_FOR.map((l) => (
-            <button type="button" key={l.value} onClick={() => set({ lookingFor: l.value })}
-              className={`rounded-xl border p-3 text-left transition ${form.lookingFor === l.value ? 'border-brand-600 bg-brand-50 ring-2 ring-brand-100' : 'border-slate-200 hover:border-brand-300'}`}>
-              <p className="text-sm font-semibold">{l.label}</p><p className="text-xs text-slate-500">{l.hint}</p>
-            </button>
-          ))}
-        </div>
+        <label className="label">What brings you here?</label>
+        <IntentPicker value={form.intents} onChange={(intents) => set({ intents })} />
       </div>
       <div>
         <label className="label">About you</label>
-        <textarea rows={4} maxLength={500} className="input resize-none" placeholder="What are you passionate about? What makes a great weekend for you?"
+        <textarea rows={4} maxLength={500} className="input resize-none" placeholder="What are you studying or passionate about? What would you like to do with new people on campus?"
           value={form.bio} onChange={(e) => set({ bio: e.target.value })} />
         <p className="mt-1 text-right text-xs text-slate-400">{form.bio.length}/500</p>
       </div>

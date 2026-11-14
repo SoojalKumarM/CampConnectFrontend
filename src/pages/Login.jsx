@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import AuthShell from './AuthShell';
@@ -10,8 +10,14 @@ import { useAuth } from '../context/AuthContext';
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const from = useLocation().state?.from;
-  const [form, setForm] = useState({ email: '', password: '' });
+  const location = useLocation();
+  const from = location.state?.from;
+  const [form, setForm] = useState({ email: location.state?.email || '', password: '' });
+
+  useEffect(() => {
+    if (location.state?.verified) toast.success('Email verified! Log in to continue.');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [busy, setBusy] = useState(false);
 
   const submit = async (e) => {
@@ -21,7 +27,31 @@ export default function Login() {
       const { token, user } = await authApi.login(form);
       login(token, user);
       navigate(user.profileComplete ? (from || '/home') : '/onboarding', { replace: true });
-    } catch (err) { toast.error(errMsg(err)); } finally { setBusy(false); }
+    } catch (err) {
+      const errData = err.response?.data;
+      const errCode = errData?.code || '';
+      const errMsgText = (typeof errData === 'string' ? errData : (errData?.message || errMsg(err))).toLowerCase();
+
+      // Catch verification requirement whether sent via code, status 403, or error message text
+      if (
+        errCode === 'EMAIL_NOT_VERIFIED' || 
+        errMsgText.includes('verify') || 
+        errMsgText.includes('code') || 
+        err.response?.status === 403
+      ) {
+        await authApi.resendVerification(form.email).catch(() => {});   // ignore the 1-minute cooldown error
+        navigate('/verify-email', { 
+          state: { 
+            email: form.email.trim().toLowerCase(), 
+            notice: 'Your email is not verified yet. We sent you a fresh code.' 
+          } 
+        });
+      } else {
+        toast.error(errMsg(err));
+      }
+    } finally { 
+      setBusy(false); 
+    }
   };
 
   return (

@@ -7,6 +7,8 @@ export const authApi = {
   login: (body) => d(api.post('/auth/login', body)),
   google: (credential) => d(api.post('/auth/google', { credential })),
   me: () => d(api.get('/auth/me')),
+  verifyEmail: (body) => d(api.post('/auth/verify-email', body)),
+  resendVerification: (email) => d(api.post('/auth/resend-verification', { email })),
 };
 
 export const profileApi = {

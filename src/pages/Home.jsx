@@ -27,7 +27,7 @@ export default function Home() {
       <div className="rounded-3xl bg-gradient-to-br from-brand-600 to-heart-500 p-6 text-white sm:p-8">
         <h1 className="text-2xl font-extrabold sm:text-3xl">Hey {firstName(user.fullName)} 👋</h1>
         <p className="mt-1 text-white/85">
-          {summary.receivedPending > 0 ? `You have ${summary.receivedPending} pending connection request${summary.receivedPending > 1 ? 's' : ''}.` : 'Ready to meet someone new today?'}
+          {summary.receivedPending > 0 ? `You have ${summary.receivedPending} pending connection request${summary.receivedPending > 1 ? 's' : ''}.` : 'Ready to meet someone new on campus today?'}
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <Link to="/discover" className="btn bg-white text-brand-700 hover:bg-slate-100"><Compass className="h-4 w-4" /> Discover people</Link>
@@ -44,11 +44,11 @@ export default function Home() {
 
       <section>
         <div className="mb-4 flex items-end justify-between">
-          <div><h2 className="text-xl font-extrabold text-slate-900">Top matches for you</h2><p className="text-sm text-slate-500">Based on shared interests, intent and campus.</p></div>
+          <div><h2 className="text-xl font-extrabold text-slate-900">Peers you may click with</h2><p className="text-sm text-slate-500">Based on shared interests, intent and campus.</p></div>
           <Link to="/discover" className="text-sm font-semibold text-brand-600">See all →</Link>
         </div>
         {top === null ? <Spinner /> : top.length === 0
-          ? <div className="card p-8 text-center text-slate-500">No new matches right now. Check back soon as more students join!</div>
+          ? <div className="card p-8 text-center text-slate-500">No new suggestions right now. Check back soon as more students join!</div>
           : <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">{top.slice(0, 4).map((p) => <ProfileCard key={p.userId} profile={p} onChanged={update} />)}</div>}
       </section>
 

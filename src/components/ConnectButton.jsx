@@ -8,9 +8,10 @@ import { errMsg } from '../api/client';
 import { firstName } from '../utils';
 
 const STARTERS = [
-  'Hi! We share a few interests — would love to get to know you 😊',
-  'Hey! Your profile caught my eye. Coffee on campus sometime?',
-  'Hi! Fellow student here — happy to chat if you are!',
+  'Hi! We share a few interests. Would love to get to know you 😊',
+  'Hey! Want to study together sometime this week?',
+  'Hi! Coffee at the campus café after class?',
+  'Hello! I would love to practise languages with you.',
 ];
 
 export default function ConnectButton({ profile, onChanged, size = 'md' }) {
@@ -31,7 +32,7 @@ export default function ConnectButton({ profile, onChanged, size = 'md' }) {
     setBusy(true);
     try {
       const dto = await connectionApi.send(profile.userId, message);
-      toast.success(dto.status === 'ACCEPTED' ? "It's a match! You're now connected 🎉" : `Request sent to ${firstName(profile.fullName)}`);
+      toast.success(dto.status === 'ACCEPTED' ? "You're connected! 🎉" : `Request sent to ${firstName(profile.fullName)}`);
       setOpen(false);
       setMessage('');
       onChanged?.(dto.other);

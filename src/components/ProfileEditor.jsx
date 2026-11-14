@@ -9,13 +9,13 @@ import { profileApi } from '../api/services';
 import { errMsg } from '../api/client';
 
 export const emptyForm = {
-  fullName: '', birthDate: '', gender: '', intents: [], university: '', city: '', department: '',
+  fullName: '', birthDate: '', gender: '', intents: [], university: '', department: '',
   yearOfStudy: '', bio: '', interests: [], whatsappNumber: '',
 };
 
 export const toForm = (p) => ({
   fullName: p.fullName || '', birthDate: p.birthDate || '', gender: p.gender || '', intents: p.intents || [],
-  university: p.university || '', city: p.city || '', department: p.department || '', yearOfStudy: p.yearOfStudy || '',
+  university: p.university || '', department: p.department || '', yearOfStudy: p.yearOfStudy || '',
   bio: p.bio || '', interests: p.interests || [], whatsappNumber: '',
 });
 
@@ -23,7 +23,7 @@ const clean = (v) => (typeof v === 'string' ? (v.trim() === '' ? null : v.trim()
 export const toPayload = (f) => ({
   fullName: f.fullName.trim(),
   birthDate: clean(f.birthDate), gender: clean(f.gender), intents: f.intents,
-  university: clean(f.university), city: clean(f.city), department: clean(f.department),
+  university: clean(f.university), department: clean(f.department),
   yearOfStudy: Number(f.yearOfStudy) || null, bio: clean(f.bio),
   interests: f.interests, whatsappNumber: clean(f.whatsappNumber),
 });
@@ -43,9 +43,6 @@ export function BasicsFields({ form, set, hasWhatsapp }) {
         </select></div>
       <div className="sm:col-span-2"><label className="label">University</label>
         <input className="input" placeholder="e.g. University of Debrecen" value={form.university} onChange={(e) => set({ university: e.target.value })} /></div>
-      <div className="sm:col-span-2"><label className="label">City</label>
-        <input className="input" placeholder="e.g. Debrecen" value={form.city} onChange={(e) => set({ city: e.target.value })} />
-        <p className="mt-1 text-xs text-slate-500">Helps you find people at nearby campuses. We only store the city name, never your exact location.</p></div>
       <div><label className="label">Department / course</label>
         <input className="input" placeholder="e.g. Computer Science" value={form.department} onChange={(e) => set({ department: e.target.value })} /></div>
       <div><label className="label">Year of study</label>

@@ -69,7 +69,7 @@ export default function ProfileView() {
 
           <div className="mt-5 space-y-2 text-sm text-slate-700">
             <p className="flex items-center gap-2"><GraduationCap className="h-4 w-4 text-brand-600" /> {p.department} · Year {p.yearOfStudy}</p>
-            <p className="flex items-center gap-2"><span className="w-4 text-center">🏛️</span> {p.university}{p.city ? `, ${p.city}` : ''}</p>
+            <p className="flex items-center gap-2"><span className="w-4 text-center">🏛️</span> {p.university}</p>
             <p className="flex items-center gap-2"><Target className="h-4 w-4 shrink-0 text-brand-600" /> Open to: {(p.intents || []).map(intentOf).filter(Boolean).map((i) => `${i.emoji} ${i.label}`).join('  ·  ')}</p>
           </div>
 

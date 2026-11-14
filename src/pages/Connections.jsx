@@ -26,7 +26,7 @@ export default function Connections() {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <h1 className="text-2xl font-extrabold text-slate-900">Your connections</h1>
+      <h1 className="text-2xl font-extrabold text-slate-900">Your Campus Connections</h1>
       <p className="mb-5 text-sm text-slate-500">WhatsApp numbers are only visible between people who accepted each other.</p>
       {list === null ? <Spinner /> : list.length === 0 ? (
         <EmptyState icon={Users} title="No connections yet" text="Once a request is accepted, you'll see each other's WhatsApp number here." action={<Link to="/discover" className="btn-primary">Discover people</Link>} />

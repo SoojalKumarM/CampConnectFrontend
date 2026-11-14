@@ -6,10 +6,10 @@ import EmptyState from '../components/EmptyState';
 import Spinner from '../components/Spinner';
 import { discoverApi } from '../api/services';
 import { errMsg } from '../api/client';
-import { GENDERS, INTERESTS } from '../constants';
+import { GENDERS, INTENTS, INTERESTS } from '../constants';
 import toast from 'react-hot-toast';
 
-const empty = { q: '', gender: '', university: '', department: '', year: '', interest: '' };
+const empty = { q: '', intent: '', gender: '', university: '', department: '', year: '', interest: '' };
 
 export default function Discover() {
   const { refreshSummary } = useOutletContext();
@@ -42,7 +42,7 @@ export default function Discover() {
   return (
     <div>
       <div className="mb-5 flex items-end justify-between">
-        <div><h1 className="text-2xl font-extrabold text-slate-900">Discover</h1><p className="text-sm text-slate-500">{total} student{total === 1 ? '' : 's'} to meet</p></div>
+        <div><h1 className="text-2xl font-extrabold text-slate-900">Peer Discovery</h1><p className="text-sm text-slate-500">{total} student{total === 1 ? '' : 's'} to connect with</p></div>
         <button className="btn-ghost md:hidden" onClick={() => setShowFilters((s) => !s)}><SlidersHorizontal className="h-4 w-4" /> Filters</button>
       </div>
 
@@ -52,13 +52,14 @@ export default function Discover() {
         <input className="input" placeholder="University" value={filters.university} onChange={set('university')} />
         <input className="input" placeholder="Department / course" value={filters.department} onChange={set('department')} />
         <select className="input" value={filters.year} onChange={set('year')}><option value="">Any year</option>{[1, 2, 3, 4, 5, 6].map((y) => <option key={y} value={y}>Year {y}</option>)}</select>
+        <select className="input" value={filters.intent} onChange={set('intent')}><option value="">Any vibe</option>{INTENTS.map((i) => <option key={i.value} value={i.value}>{i.emoji} {i.label}</option>)}</select>
         <select className="input" value={filters.gender} onChange={set('gender')}><option value="">Any gender</option>{GENDERS.map((g) => <option key={g.value} value={g.value}>{g.label}</option>)}</select>
         <select className="input" value={filters.interest} onChange={set('interest')}><option value="">Any interest</option>{INTERESTS.map((i) => <option key={i}>{i}</option>)}</select>
         <div className="flex gap-2"><button className="btn-primary flex-1">Apply</button><button type="button" className="btn-ghost" onClick={reset}>Reset</button></div>
       </form>
 
       {loading && items.length === 0 ? <Spinner /> : items.length === 0 ? (
-        <EmptyState icon={Compass} title="No one matches these filters" text="Try widening your search — new students join every day." action={<button className="btn-primary" onClick={reset}>Clear filters</button>} />
+        <EmptyState icon={Compass} title="No one matches these filters" text="Try widening your search, or check back soon. New students join every day." action={<button className="btn-primary" onClick={reset}>Clear filters</button>} />
       ) : (
         <>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

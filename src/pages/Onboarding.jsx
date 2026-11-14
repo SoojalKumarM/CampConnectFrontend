@@ -24,25 +24,18 @@ export default function Onboarding() {
   const set = (p) => setForm((f) => ({ ...f, ...p }));
 
   useEffect(() => {
-    profileApi.mine().then((p) => { 
-      setForm(toForm(p)); 
-      setPhotos(p.photos || []); 
-      setHasWhatsapp(!!p.whatsappNumber); 
-    })
+    profileApi.mine().then((p) => { setForm(toForm(p)); setPhotos(p.photos); setHasWhatsapp(!!p.whatsappNumber); })
       .catch((e) => toast.error(errMsg(e))).finally(() => setLoading(false));
   }, []);
 
   const validate = () => {
     if (step === 0) {
-      // Use optional chaining (?.) to prevent crashing if any field is undefined
-      if (!form.fullName?.trim() || !form.birthDate || !form.gender || !form.university?.trim() || !form.city?.trim() || !form.department?.trim() || !form.yearOfStudy) {
-        return 'Please fill in all the fields';
-      }
-      if (!hasWhatsapp && !form.whatsappNumber?.trim()) return 'Please add your WhatsApp number';
+      if (!form.fullName.trim() || !form.birthDate || !form.gender || !form.university.trim() || !form.department.trim() || !form.yearOfStudy) return 'Please fill in all the fields';
+      if (!hasWhatsapp && !form.whatsappNumber.trim()) return 'Please add your WhatsApp number';
     }
     if (step === 1) {
-      if (!form.intents || form.intents.length === 0) return 'Pick at least one thing you are open to';
-      if (!form.interests || form.interests.length < 3) return 'Pick at least 3 interests';
+      if (form.intents.length === 0) return 'Pick at least one thing you are open to';
+      if (form.interests.length < 3) return 'Pick at least 3 interests';
     }
     return null;
   };
@@ -53,31 +46,14 @@ export default function Onboarding() {
     const err = validate();
     if (err) return toast.error(err);
     setBusy(true);
-    try { 
-      await save(); 
-      setHasWhatsapp(true); 
-      set({ whatsappNumber: '' }); 
-      setStep((s) => s + 1); 
-    } catch (e) { 
-      toast.error(errMsg(e)); 
-    } finally { 
-      setBusy(false); 
-    }
+    try { await save(); setHasWhatsapp(true); set({ whatsappNumber: '' }); setStep((s) => s + 1); }
+    catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
   };
 
   const finish = async () => {
     setBusy(true);
-    try { 
-      await save(); // Ensure all data is saved to the backend before completion
-      await profileApi.complete(); 
-      await refresh(); 
-      toast.success('Profile ready! Time to meet people 🎉', { id: 'onboard-success' }); 
-      navigate('/discover', { replace: true }); 
-    } catch (e) { 
-      toast.error(errMsg(e)); 
-    } finally { 
-      setBusy(false); 
-    }
+    try { await profileApi.complete(); await refresh(); toast.success('Profile ready! Time to meet people 🎉'); navigate('/discover', { replace: true }); }
+    catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
   };
 
   if (loading) return <Spinner full />;
@@ -86,7 +62,7 @@ export default function Onboarding() {
     <div className="min-h-screen bg-gradient-to-b from-brand-50 to-white">
       <header className="mx-auto flex max-w-2xl items-center justify-between px-4 py-4">
         <Logo to="/onboarding" />
-        <button onClick={() => { logout(); navigate('/'); }} className="text-sm text-slate-500 hover:text-slate-800">Log out ({user?.email})</button>
+        <button onClick={() => { logout(); navigate('/'); }} className="text-sm text-slate-500 hover:text-slate-800">Log out ({user.email})</button>
       </header>
       <div className="mx-auto max-w-2xl px-4 pb-16">
         <div className="mb-6 flex items-center gap-2">

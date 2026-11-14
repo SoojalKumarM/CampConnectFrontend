@@ -4,7 +4,7 @@ import {
   Mail, MapPin, MessageCircle, ShieldCheck, Smile, Sparkles, UserPlus, Users,
 } from 'lucide-react';
 import Logo from '../components/Logo';
-import { BRAND } from '../constants';
+import { BRAND, INTENTS } from '../constants';
 
 /* ------------------------------------------------------------------ content (edit text here, not in the JSX) */
 const NAV = [['how', 'How it works'], ['ways', 'Ways to connect'], ['privacy', 'Privacy'], ['safety', 'Safety'], ['faq', 'FAQ']];
@@ -24,15 +24,15 @@ const PROBLEMS = [
 
 // soon: true = on the roadmap; shows a "Coming soon" badge. Remove the flag when the feature ships.
 const WAYS = [
-  { icon: BookOpen, t: 'Study buddies', d: 'Find someone in your course or faculty to prepare for exams, share notes and stay motivated.', color: 'bg-sky-50 text-sky-600', soon: true },
-  { icon: Languages, t: 'Coffee & language exchange', d: 'Practise a language over a coffee. Perfect for Erasmus and international students.', color: 'bg-amber-50 text-amber-600', soon: true },
-  { icon: Users, t: 'Campus friends', d: 'New city, new university? Meet people who like the same things you do.', color: 'bg-emerald-50 text-emerald-600' },
-  { icon: Heart, t: 'Dating, at your pace', d: 'If you are open to romance, say so. No pressure, no games, only people who chose to be here.', color: 'bg-rose-50 text-rose-600' },
+  { icon: BookOpen, t: 'Study & projects', d: 'Find study buddies for exam season or partners for group projects, research and startup ideas.', color: 'bg-sky-50 text-sky-600' },
+  { icon: Languages, t: 'Language & coffee', d: 'Practise a language over a coffee. Ideal for Erasmus and international students.', color: 'bg-amber-50 text-amber-600' },
+  { icon: Users, t: 'Friends & activities', d: 'New city or new university? Find friends, gym partners and people to explore with.', color: 'bg-emerald-50 text-emerald-600' },
+  { icon: Heart, t: 'Dating, at your pace', d: 'Open to romance? Say so. It is just one of the vibes, never the only one.', color: 'bg-rose-50 text-rose-600' },
 ];
 
 const STEPS = [
   { icon: UserPlus, t: 'Create your profile', d: 'Sign up with Google or email, confirm it is really you, then add photos, interests and what you are looking for.' },
-  { icon: Sparkles, t: 'Discover people', d: 'Browse students by course, university and interests. You will see shared interests and a friendly compatibility score.' },
+  { icon: Sparkles, t: 'Discover peers', d: 'Browse students by vibe, course, university and interests. You will see what you have in common.' },
   { icon: MessageCircle, t: 'Send a gentle request', d: 'Add a short note, like "Studying in the library today, join me?". They accept when it feels right.' },
   { icon: Smile, t: 'Say hi on WhatsApp', d: 'Only after both of you agree, your WhatsApp numbers unlock. Then talk on the app you already use.' },
 ];
@@ -47,7 +47,7 @@ const SAFETY = [
 ];
 
 const FAQ = [
-  ['Is it only a dating app?', `No. ${BRAND.name} is about meeting people on campus. Some students look for study partners or friends, others for a relationship. You choose what you are open to and only connect with people who agree.`],
+  ['Is this a dating app?', `No. ${BRAND.name} is a campus networking platform. You pick vibes such as study buddies, project partners, language exchange, hangouts or friends. Dating is one optional vibe among several, and you only connect with people who agree.`],
   ['Who can join?', 'University students aged 18 or older. Using your university email earns a "Verified student" badge.'],
   ['Is my phone number public?', 'Never. Your WhatsApp number is stored privately and shown only to a person whose request you accept (or who accepts yours), and hidden again if you block or remove them.'],
   ['What if someone is not interested?', 'Nothing awkward happens. People can simply ignore or decline, and you are not shown a "rejected" label. Life goes on, and you can connect with someone else.'],
@@ -93,8 +93,8 @@ export default function Landing() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:grid-cols-2 md:py-24">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur"><BadgeCheck className="h-4 w-4" /> Made by students, for students</span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Your campus is full of people <span className="text-pink-200">you haven't met yet.</span></h1>
-            <p className="mt-5 max-w-xl text-lg text-white/85">{BRAND.name} helps verified university students find study buddies, language partners, friends, and sometimes something more, without awkward cold messages or handing out their phone number.</p>
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Find your people <span className="text-pink-200">on campus.</span></h1>
+            <p className="mt-5 max-w-xl text-lg text-white/85">{BRAND.name} is the networking and campus-life platform for verified university students. Find study buddies, project partners, language exchange, hangouts and friends, and yes, sometimes a date. No awkward cold messages, and your phone number stays private.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link to="/register" className="btn bg-white !px-6 !py-3 !text-base text-brand-700 hover:bg-slate-100">Join {BRAND.name} <ArrowRight className="h-4 w-4" /></Link>
               <a href="#how" className="btn border border-white/40 !px-6 !py-3 !text-base text-white hover:bg-white/10">See how it works</a>
@@ -118,7 +118,7 @@ export default function Landing() {
               <button className="btn-heart mt-3 w-full" tabIndex={-1}>Send request</button>
             </div>
             <div className="absolute -left-8 top-8 flex -rotate-3 items-center gap-2 rounded-2xl bg-white px-3 py-2 text-xs font-semibold text-emerald-700 shadow-xl"><MessageCircle className="h-4 w-4" /> WhatsApp unlocked 🎉</div>
-            <div className="absolute -right-6 bottom-24 rotate-3 rounded-2xl bg-heart-500 px-3 py-2 text-xs font-bold shadow-xl">92% match</div>
+            <div className="absolute -right-6 bottom-24 rotate-3 rounded-2xl bg-heart-500 px-3 py-2 text-xs font-bold shadow-xl">92% in common</div>
             <div className="absolute -bottom-4 left-6 flex -rotate-2 items-center gap-2 rounded-2xl bg-slate-900 px-3 py-2 text-xs font-semibold shadow-xl"><Lock className="h-4 w-4" /> Number hidden until you accept</div>
           </div>
         </div>
@@ -149,7 +149,7 @@ export default function Landing() {
 
       {/* ways to connect */}
       <Section id="ways" className="bg-slate-50">
-        <Heading kicker="Ways to connect" title="One app, many kinds of connection" text="Tell people what you are open to. Everyone on the app has chosen to be here to meet someone." />
+        <Heading kicker="Ways to connect" title="One platform, every kind of campus connection" text="Choose the vibes you are open to, as many as you like. Everyone here chose to meet new people." />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {WAYS.map(({ icon: I, t, d, color, soon }) => (
             <div key={t} className="card relative p-6 transition hover:-translate-y-1 hover:shadow-xl">
@@ -158,6 +158,9 @@ export default function Landing() {
               <h3 className="mt-4 text-lg font-bold text-slate-900">{t}</h3><p className="mt-2 text-sm text-slate-500">{d}</p>
             </div>
           ))}
+        </div>
+        <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-2">
+          {INTENTS.map((i) => <span key={i.value} className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-600">{i.emoji} {i.label}</span>)}
         </div>
       </Section>
 

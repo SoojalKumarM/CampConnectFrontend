@@ -7,6 +7,7 @@ import Modal from '../components/Modal';
 import { profileApi, safetyApi } from '../api/services';
 import { errMsg } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { BRAND } from '../constants';
 
 export default function Settings() {
   const { user, setUser, logout } = useAuth();
@@ -33,7 +34,7 @@ export default function Settings() {
       <section className="card p-6">
         <div className="flex items-start justify-between gap-4">
           <div className="flex gap-3"><EyeOff className="mt-0.5 h-5 w-5 text-brand-600" />
-            <div><h2 className="font-bold">Show me in Discover</h2><p className="text-sm text-slate-500">Turn off to pause. People you're already connected with can still see you.</p></div></div>
+            <div><h2 className="font-bold">Show me in Peer Discovery</h2><p className="text-sm text-slate-500">Turn off to pause. People you're already connected with can still see you.</p></div></div>
           <button onClick={toggle} role="switch" aria-checked={user.visible} className={`relative h-7 w-12 shrink-0 rounded-full transition ${user.visible ? 'bg-brand-600' : 'bg-slate-300'}`}>
             <span className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all ${user.visible ? 'left-[22px]' : 'left-0.5'}`} /></button>
         </div>
@@ -44,7 +45,7 @@ export default function Settings() {
           <div><h2 className="font-bold">How your WhatsApp number is protected</h2>
             <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-slate-500">
               <li>It's never shown on your profile or in search.</li>
-              <li>When someone sends you a request, Campus Connect sends the WhatsApp heads-up for them — they never see your number.</li>
+              <li>When someone sends you a request, {BRAND.name} sends the heads-up for them — they never see your number.</li>
               <li>Only after you accept does each of you see the other's number.</li>
               <li>Blocking or removing a connection hides it again.</li></ul></div></div>
       </section>

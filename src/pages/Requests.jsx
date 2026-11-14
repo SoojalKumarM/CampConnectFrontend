@@ -19,7 +19,7 @@ function Row({ r, children }) {
           <p className="flex items-center gap-1.5 font-bold text-slate-900">{o.fullName}, {o.age}{o.verifiedStudent && <BadgeCheck className="h-4 w-4 text-sky-500" />}</p>
           <p className="truncate text-sm text-slate-500">{o.department} · Year {o.yearOfStudy} · {o.university}</p>
           {r.message && <p className="mt-1.5 rounded-xl rounded-tl-sm bg-slate-100 px-3 py-1.5 text-sm text-slate-700">“{r.message}”</p>}
-          <p className="mt-1 text-xs text-slate-400">{timeAgo(r.createdAt)}{o.compatibility != null && ` · ${o.compatibility}% match`}</p>
+          <p className="mt-1 text-xs text-slate-400">{timeAgo(r.createdAt)}{o.compatibility != null && ` · ${o.compatibility}% in common`}</p>
         </div>
       </Link>
       <div className="flex gap-2 sm:flex-col">{children}</div>
@@ -68,7 +68,7 @@ export default function Requests() {
             <Row key={r.id} r={r}>
               {tab === 'received' ? (<>
                 <button className="btn-primary flex-1" disabled={busy === r.id} onClick={() => act(r.id, connectionApi.accept, `Connected with ${firstName(r.other.fullName)}! Their WhatsApp number is in Connections.`)}><Check className="h-4 w-4" /> Accept</button>
-                <button className="btn-ghost flex-1" disabled={busy === r.id} onClick={() => act(r.id, connectionApi.decline, 'Request declined')}><X className="h-4 w-4" /> Decline</button>
+                <button className="btn-ghost flex-1" disabled={busy === r.id} onClick={() => act(r.id, connectionApi.decline, 'Request declined')}><X className="h-4 w-4" /> Not now</button>
               </>) : (<>
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700"><Clock className="h-3.5 w-3.5" /> Pending</span>
                 <button className="btn-ghost" disabled={busy === r.id} onClick={() => act(r.id, connectionApi.cancel, 'Request cancelled')}>Cancel</button>

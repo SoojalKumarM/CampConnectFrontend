@@ -25,7 +25,7 @@ export default function ProfileCard({ profile, onChanged }) {
         </div>
       </Link>
       <div className="space-y-3 p-4">
-        <p className="truncate text-xs font-medium text-slate-500">{profile.university}{profile.city ? ` · ${profile.city}` : ''}</p>
+        <p className="truncate text-xs font-medium text-slate-500">{profile.university}</p>
         <div className="flex flex-wrap gap-1">
           {(profile.intents || []).slice(0, 3).map((v) => { const it = intentOf(v); return it ? <span key={v} className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">{it.emoji} {it.label}</span> : null; })}
         </div>

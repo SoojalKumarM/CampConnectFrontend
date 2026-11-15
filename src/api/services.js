@@ -9,6 +9,8 @@ export const authApi = {
   me: () => d(api.get('/auth/me')),
   verifyEmail: (body) => d(api.post('/auth/verify-email', body)),
   resendVerification: (email) => d(api.post('/auth/resend-verification', { email })),
+  forgotPassword: (email) => d(api.post('/auth/forgot-password', { email })),
+  resetPassword: (body) => d(api.post('/auth/reset-password', body)),
 };
 
 export const profileApi = {

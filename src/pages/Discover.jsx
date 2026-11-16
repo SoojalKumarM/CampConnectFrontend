@@ -4,12 +4,12 @@ import { Compass, Search, SlidersHorizontal } from 'lucide-react';
 import ProfileCard from '../components/ProfileCard';
 import EmptyState from '../components/EmptyState';
 import Spinner from '../components/Spinner';
-import { discoverApi } from '../api/services';
+import { discoverApi, profileApi } from '../api/services';
 import { errMsg } from '../api/client';
 import { GENDERS, INTENTS, INTERESTS } from '../constants';
 import toast from 'react-hot-toast';
 
-const empty = { q: '', intent: '', gender: '', university: '', department: '', year: '', interest: '' };
+const empty = { q: '', intent: '', gender: '', university: '', city: '', department: '', year: '', interest: '' };
 
 export default function Discover() {
   const { refreshSummary } = useOutletContext();
@@ -21,6 +21,7 @@ export default function Discover() {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
+  const [me, setMe] = useState(null);   // used for the one-tap quick filters
 
   const load = useCallback(async (pg, f, append) => {
     setLoading(true);
@@ -33,6 +34,9 @@ export default function Discover() {
   }, []);
 
   useEffect(() => { load(0, applied, false); }, [applied, load]);
+  useEffect(() => { profileApi.mine().then(setMe).catch(() => {}); }, []);
+
+  const quick = (patch) => { const f = { ...empty, ...patch }; setFilters(f); setApplied(f); };
 
   const apply = (e) => { e?.preventDefault(); setApplied(filters); };
   const reset = () => { setFilters(empty); setApplied(empty); };
@@ -46,10 +50,21 @@ export default function Discover() {
         <button className="btn-ghost md:hidden" onClick={() => setShowFilters((s) => !s)}><SlidersHorizontal className="h-4 w-4" /> Filters</button>
       </div>
 
+      {me && (
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wide text-slate-400">Quick</span>
+          {me.university && <button type="button" className="chip !px-3 !py-1.5 !text-sm" onClick={() => quick({ university: me.university })}>🏛️ My campus</button>}
+          {me.city && <button type="button" className="chip !px-3 !py-1.5 !text-sm" onClick={() => quick({ city: me.city })}>📍 My city</button>}
+          {me.intents?.[0] && <button type="button" className="chip !px-3 !py-1.5 !text-sm" onClick={() => quick({ intent: me.intents[0] })}>✨ Same vibe as me</button>}
+          <button type="button" className="chip !bg-slate-100 !px-3 !py-1.5 !text-sm !text-slate-600" onClick={() => quick({})}>Everyone</button>
+        </div>
+      )}
+
       <form onSubmit={apply} className={`card mb-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4 ${showFilters ? '' : 'hidden md:grid'}`}>
         <div className="relative sm:col-span-2"><Search className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
           <input className="input !pl-9" placeholder="Search by name or bio…" value={filters.q} onChange={set('q')} /></div>
         <input className="input" placeholder="University" value={filters.university} onChange={set('university')} />
+        <input className="input" placeholder="City" value={filters.city} onChange={set('city')} />
         <input className="input" placeholder="Department / course" value={filters.department} onChange={set('department')} />
         <select className="input" value={filters.year} onChange={set('year')}><option value="">Any year</option>{[1, 2, 3, 4, 5, 6].map((y) => <option key={y} value={y}>Year {y}</option>)}</select>
         <select className="input" value={filters.intent} onChange={set('intent')}><option value="">Any vibe</option>{INTENTS.map((i) => <option key={i.value} value={i.value}>{i.emoji} {i.label}</option>)}</select>

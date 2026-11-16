@@ -7,6 +7,7 @@ import EmptyState from '../components/EmptyState';
 import Spinner from '../components/Spinner';
 import { connectionApi } from '../api/services';
 import { errMsg } from '../api/client';
+import { intentOf } from '../constants';
 import { firstName, timeAgo } from '../utils';
 
 function Row({ r, children }) {
@@ -18,6 +19,12 @@ function Row({ r, children }) {
         <div className="min-w-0">
           <p className="flex items-center gap-1.5 font-bold text-slate-900">{o.fullName}, {o.age}{o.verifiedStudent && <BadgeCheck className="h-4 w-4 text-sky-500" />}</p>
           <p className="truncate text-sm text-slate-500">{o.department} · Year {o.yearOfStudy} · {o.university}</p>
+          {(r.intent || r.spot) && (
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {r.intent && intentOf(r.intent) && <span className="chip">{intentOf(r.intent).emoji} {intentOf(r.intent).label}</span>}
+              {r.spot && <span className="chip !bg-slate-100 !text-slate-600">📍 {r.spot}</span>}
+            </div>
+          )}
           {r.message && <p className="mt-1.5 rounded-xl rounded-tl-sm bg-slate-100 px-3 py-1.5 text-sm text-slate-700">“{r.message}”</p>}
           <p className="mt-1 text-xs text-slate-400">{timeAgo(r.createdAt)}{o.compatibility != null && ` · ${o.compatibility}% in common`}</p>
         </div>

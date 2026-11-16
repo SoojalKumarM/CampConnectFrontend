@@ -248,7 +248,7 @@ export default function Landing() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="card p-5"><Globe2 className="h-7 w-7 text-brand-600" /><h3 className="mt-3 font-bold text-slate-900">Any university</h3><p className="mt-1 text-sm text-slate-500">Type your university and course. No lists to wait for.</p></div>
-            <div className="card relative p-5"><div className="absolute right-3 top-3"><Soon /></div><MapPin className="h-7 w-7 text-heart-500" /><h3 className="mt-3 font-bold text-slate-900">Nearby campuses</h3><p className="mt-1 text-sm text-slate-500">Discover students from other universities in the same city.</p></div>
+            <div className="card p-5"><MapPin className="h-7 w-7 text-heart-500" /><h3 className="mt-3 font-bold text-slate-900">Nearby campuses</h3><p className="mt-1 text-sm text-slate-500">Search by city and discover students from other universities near you.</p></div>
           </div>
         </div>
       </Section>

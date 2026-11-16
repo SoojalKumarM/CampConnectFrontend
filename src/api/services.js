@@ -31,7 +31,8 @@ export const discoverApi = {
 };
 
 export const connectionApi = {
-  send: (userId, message) => d(api.post(`/connections/request/${userId}`, { message })),
+  // payload = { message, intent, spot }
+  send: (userId, payload) => d(api.post(`/connections/request/${userId}`, payload)),
   received: () => d(api.get('/connections/received')),
   sent: () => d(api.get('/connections/sent')),
   connections: () => d(api.get('/connections')),

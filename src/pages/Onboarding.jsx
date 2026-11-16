@@ -30,7 +30,7 @@ export default function Onboarding() {
 
   const validate = () => {
     if (step === 0) {
-      if (!form.fullName.trim() || !form.birthDate || !form.gender || !form.university.trim() || !form.department.trim() || !form.yearOfStudy) return 'Please fill in all the fields';
+      if (!form.fullName.trim() || !form.birthDate || !form.gender || !form.university.trim() || !form.city.trim() || !form.department.trim() || !form.yearOfStudy) return 'Please fill in all the fields';
       if (!hasWhatsapp && !form.whatsappNumber.trim()) return 'Please add your WhatsApp number';
     }
     if (step === 1) {
